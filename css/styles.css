@@ -1,0 +1,1182 @@
+/* ==========================================================================
+   1. DESIGN TOKENS (White-Label Theme Variables — Editar aquí por cliente)
+   ========================================================================== */
+:root {
+  /* Superficies */
+  --bg-page: #fdf8f5;
+  --bg-hero-top: #f7ebe6;
+  --bg-card: #ffffff;
+  --bg-badge: #ead3c9;
+  --bg-media-placeholder: #f0e6e1;
+  --bg-pagination-pill: #ede4df;
+
+  /* Texto */
+  --text-primary: #2d2424;
+  --text-muted: #6e5d5d;
+  --text-on-dark: #ffffff;
+
+  /* Acentos de marca */
+  --accent-brand: #d48c70;
+  --accent-botanical: #2f6f44;
+  --accent-botanical-soft: #e6f2e9;
+  --accent-whatsapp: #25d366;
+
+  /* Chips de filtros y variantes */
+  --bg-chip: #ffffff;
+  --border-chip: #e2cfc7;
+  --text-chip: #4f4141;
+  --bg-chip-active: #2d2424;
+  --text-chip-active: #ffffff;
+
+  --bg-variant: #f5ede9;
+  --border-variant: #e2cfc7;
+  --text-variant: #4f4141;
+  --bg-variant-active: var(--accent-botanical-soft);
+  --border-variant-active: var(--accent-botanical);
+  --text-variant-active: #1f4d2e;
+
+  /* Etiquetas de estado (contraste WCAG AA sobre texto blanco) */
+  --bg-tag-featured: #c2410c;
+  --bg-tag-sale: #15803d;
+  --bg-tag-new: #1d4ed8;
+  --bg-tag-bestseller: #7c2d12;
+  --text-tag: #ffffff;
+
+  /* Overlay (Carrusel 3) */
+  --bg-overlay-backdrop: rgba(29, 23, 23, 0.58);
+  --z-overlay: 1000;
+
+  /* Geometría y elevación */
+  --radius-card: 24px;
+  --radius-mini-card: 20px;
+  --radius-sheet: 28px;
+  --radius-media: 16px;
+  --radius-btn: 14px;
+  --radius-pill: 999px;
+  --shadow-card: 0 10px 28px rgba(45, 36, 36, 0.08);
+  --shadow-floating: 0 12px 32px rgba(0, 0, 0, 0.24);
+}
+
+/* ==========================================================================
+   2. RESET & BASE VIEWPORT LOCK
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Impide que display: flex / inline-flex pise el atributo HTML hidden */
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   3. VERTICAL SCROLL-SNAP ENGINE (Reels / Stories UX)
+   ========================================================================== */
+.scroll-container {
+  height: 100dvh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+.scroll-container:focus {
+  outline: none;
+}
+
+/* Contrato base para cualquier sección estándar */
+.screen {
+  height: 100dvh;
+  min-height: 100dvh;
+  max-height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  position: relative;
+  text-align: center;
+}
+
+/* Secciones con carrusel horizontal a ancho completo (sin recortar sombras ni peek lateral) */
+.screen--flush {
+  padding: 16px 0;
+  align-items: stretch;
+  text-align: left;
+}
+
+/* Modificador para futuras secciones largas (FAQs, Formularios, Planes) */
+.screen--scrollable {
+  overflow-y: auto;
+  justify-content: flex-start;
+  overscroll-behavior-y: auto;
+  padding-top: 32px;
+  padding-bottom: 32px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.screen--scrollable::-webkit-scrollbar {
+  display: none;
+}
+
+.screen--scrollable > :first-child {
+  margin-top: auto;
+}
+
+.screen--scrollable > :last-child {
+  margin-bottom: auto;
+}
+
+/* ==========================================================================
+   4. HERO, CTA & SHARED SECTION TYPOGRAPHY
+   ========================================================================== */
+.hero {
+  background: linear-gradient(180deg, var(--bg-hero-top) 0%, var(--bg-page) 100%);
+}
+
+.badge {
+  background-color: var(--bg-badge);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: inline-block;
+}
+
+/* Único <h1> en portada + clase compartida para que el CTA sea <h2> con igual peso visual */
+h1,
+.screen-title {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 800;
+  margin-bottom: 12px;
+  line-height: 1.15;
+}
+
+.section-header {
+  padding: 0 16px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.section-header__text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.section-eyebrow {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  color: var(--accent-brand);
+}
+
+.section-heading {
+  font-size: clamp(1.5rem, 5vw, 1.95rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.section-count {
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  max-width: 360px;
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
+
+.cta-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 320px;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 20px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ==========================================================================
+   5. BOTONES Y ETIQUETAS DE ESTADO (COMPARTIDOS)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 13px 18px;
+  border-radius: var(--radius-btn);
+  border: none;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent-brand);
+  outline-offset: 2px;
+}
+
+.btn-wa {
+  background-color: var(--accent-whatsapp);
+  color: #ffffff;
+}
+
+.btn-pdf {
+  background-color: var(--text-primary);
+  color: #ffffff;
+}
+
+.btn-limit {
+  max-width: 320px;
+}
+
+.product-badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 5px;
+  pointer-events: none;
+}
+
+.product-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-tag);
+  box-shadow: 0 2px 8px rgba(45, 36, 36, 0.22);
+}
+
+.product-tag--compact {
+  font-size: 0.58rem;
+  padding: 3px 7px;
+  letter-spacing: 0.04em;
+}
+
+.product-tag--featured { background-color: var(--bg-tag-featured); }
+.product-tag--sale { background-color: var(--bg-tag-sale); }
+.product-tag--new { background-color: var(--bg-tag-new); }
+.product-tag--bestseller { background-color: var(--bg-tag-bestseller); }
+
+/* ==========================================================================
+   6. SWIPER SHARED OVERRIDES
+   ========================================================================== */
+.swiper {
+  --swiper-pagination-color: var(--accent-brand);
+  --swiper-pagination-bullet-inactive-color: var(--text-primary);
+  --swiper-pagination-bullet-inactive-opacity: 0.25;
+  --swiper-pagination-bullet-size: 7px;
+  --swiper-pagination-bullet-horizontal-gap: 4px;
+}
+
+.swiper-slide {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  height: auto;
+}
+
+.external-pagination.swiper-pagination-bullets.swiper-pagination-horizontal {
+  position: static;
+  width: auto;
+  max-width: calc(100% - 32px);
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  row-gap: 6px;
+  margin: 4px auto 0;
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-pagination-pill);
+  flex-shrink: 0;
+
+  --swiper-pagination-color: var(--accent-brand);
+  --swiper-pagination-bullet-inactive-color: var(--text-primary);
+  --swiper-pagination-bullet-inactive-opacity: 0.25;
+  --swiper-pagination-bullet-size: 7px;
+  --swiper-pagination-bullet-horizontal-gap: 4px;
+}
+
+.external-pagination.swiper-pagination-lock {
+  display: none;
+}
+
+.carousel-shell {
+  width: 100%;
+  max-width: 960px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ==========================================================================
+   7. CARRUSEL 1: SPOTLIGHT (Cartas medianas con imagen a fondo completo)
+   ========================================================================== */
+.spotlight-carousel {
+  width: 100%;
+  padding-top: 4px;
+  padding-bottom: 14px;
+}
+
+.spotlight-card {
+  --spotlight-bg: #2f6f44;
+  --spotlight-fg: #ffffff;
+  --spotlight-scrim-start: rgba(25, 42, 30, 0.88);
+  --spotlight-scrim-end: rgba(25, 42, 30, 0.16);
+  --spotlight-pill-bg: rgba(255, 255, 255, 0.92);
+  --spotlight-pill-fg: #1d2b20;
+
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 56dvh, 460px);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background-color: var(--spotlight-bg);
+  color: var(--spotlight-fg);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  text-decoration: none;
+  border: none;
+  padding: 20px;
+  cursor: pointer;
+  transition: transform 0.18s ease;
+}
+
+.spotlight-card:active {
+  transform: scale(0.985);
+}
+
+.spotlight-card:focus-visible {
+  outline: 3px solid var(--accent-brand);
+  outline-offset: 2px;
+}
+
+/* Temas listos para clientes White-Label */
+.spotlight-card--botanical {
+  --spotlight-bg: #357a49;
+  --spotlight-fg: #ffffff;
+  --spotlight-scrim-start: rgba(24, 58, 34, 0.9);
+  --spotlight-scrim-end: rgba(24, 58, 34, 0.14);
+  --spotlight-pill-bg: rgba(255, 255, 255, 0.94);
+  --spotlight-pill-fg: #1b3b24;
+}
+
+.spotlight-card--sage {
+  --spotlight-bg: #d9e8d6;
+  --spotlight-fg: #1d2b20;
+  --spotlight-scrim-start: rgba(217, 232, 214, 0.92);
+  --spotlight-scrim-end: rgba(217, 232, 214, 0.18);
+  --spotlight-pill-bg: #1f4d2e;
+  --spotlight-pill-fg: #ffffff;
+}
+
+.spotlight-card--terracotta {
+  --spotlight-bg: #9b5a42;
+  --spotlight-fg: #ffffff;
+  --spotlight-scrim-start: rgba(74, 38, 25, 0.9);
+  --spotlight-scrim-end: rgba(74, 38, 25, 0.15);
+  --spotlight-pill-bg: rgba(255, 255, 255, 0.94);
+  --spotlight-pill-fg: #4a2619;
+}
+
+.spotlight-card--sand {
+  --spotlight-bg: #efe3d8;
+  --spotlight-fg: #2d2424;
+  --spotlight-scrim-start: rgba(239, 227, 216, 0.94);
+  --spotlight-scrim-end: rgba(239, 227, 216, 0.2);
+  --spotlight-pill-bg: #2d2424;
+  --spotlight-pill-fg: #ffffff;
+}
+
+.spotlight-card--light {
+  --spotlight-bg: #ffffff;
+  --spotlight-fg: #2d2424;
+  --spotlight-scrim-start: rgba(255, 255, 255, 0.94);
+  --spotlight-scrim-end: rgba(255, 255, 255, 0.18);
+  --spotlight-pill-bg: #2d2424;
+  --spotlight-pill-fg: #ffffff;
+}
+
+.spotlight-card__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* Degradado de contraste para asegurar legibilidad sobre cualquier foto */
+.spotlight-card__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    var(--spotlight-scrim-start) 0%,
+    var(--spotlight-scrim-end) 62%,
+    var(--spotlight-scrim-start) 100%
+  );
+  pointer-events: none;
+}
+
+.spotlight-card__top,
+.spotlight-card__body,
+.spotlight-card__footer {
+  position: relative;
+  z-index: 2;
+}
+
+.spotlight-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.spotlight-card__eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.92;
+}
+
+.spotlight-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.spotlight-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 88%;
+  margin-block: auto;
+  padding-top: 12px;
+}
+
+.spotlight-card__title {
+  font-size: clamp(1.35rem, 4.4vw, 1.8rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.spotlight-card__desc {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  opacity: 0.92;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.spotlight-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+}
+
+.spotlight-card__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: var(--radius-pill);
+  background-color: var(--spotlight-pill-bg);
+  color: var(--spotlight-pill-fg);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+}
+
+.spotlight-card__price {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   8. CARRUSEL 2: CATÁLOGO CON FILTROS DUALES + MINI CARTAS (Swiper auto)
+   ========================================================================== */
+.catalog-filters {
+  width: 100%;
+  max-width: 960px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  padding: 2px 16px;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.filter-row::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-chip {
+  appearance: none;
+  border: 1px solid var(--border-chip);
+  background-color: var(--bg-chip);
+  color: var(--text-chip);
+  border-radius: var(--radius-pill);
+  padding: 7px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.filter-chip--tag {
+  padding: 5px 12px;
+  font-size: 0.75rem;
+  background-color: transparent;
+}
+
+.filter-chip:hover {
+  border-color: var(--accent-brand);
+}
+
+.filter-chip:focus-visible {
+  outline: 2px solid var(--accent-brand);
+  outline-offset: 2px;
+}
+
+.filter-chip.is-active {
+  background-color: var(--bg-chip-active);
+  border-color: var(--bg-chip-active);
+  color: var(--text-chip-active);
+}
+
+/* Color de énfasis sutil por etiqueta cuando está activa */
+.filter-chip--tag[data-tag="featured"].is-active {
+  background-color: var(--bg-tag-featured);
+  border-color: var(--bg-tag-featured);
+}
+.filter-chip--tag[data-tag="onSale"].is-active {
+  background-color: var(--bg-tag-sale);
+  border-color: var(--bg-tag-sale);
+}
+.filter-chip--tag[data-tag="isNew"].is-active {
+  background-color: var(--bg-tag-new);
+  border-color: var(--bg-tag-new);
+}
+.filter-chip--tag[data-tag="bestSeller"].is-active {
+  background-color: var(--bg-tag-bestseller);
+  border-color: var(--bg-tag-bestseller);
+}
+
+/* Fila inferior de filtros: contador a la izquierda de "Limpiar filtros" */
+.filter-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 12px;
+  min-height: 28px;
+  padding: 0 16px;
+}
+
+.filter-reset {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 4px 2px;
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent-brand);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  transition: opacity 0.15s ease;
+}
+
+.filter-reset:hover {
+  opacity: 0.8;
+}
+
+.filter-reset:focus-visible {
+  outline: 2px solid var(--accent-brand);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Una sola regla de ancho: Swiper respeta CSS con slidesPerView: "auto"
+   y conserva los puntitos inferiores y el mismo tamaño con 1 o 20 cartas */
+.mini-carousel {
+  width: 100%;
+  padding-top: 4px;
+  padding-bottom: 28px;
+}
+
+.mini-carousel .swiper-slide {
+  width: clamp(166px, 47vw, 220px);
+}
+
+/* Con 1 solo producto Swiper no se monta: mantiene margen izquierdo de 16px */
+.mini-carousel:not(.swiper-initialized) > .swiper-wrapper {
+  gap: 12px;
+  padding-inline: 16px;
+}
+
+.mini-card {
+  width: 100%;
+  flex: 1;
+  background-color: var(--bg-card);
+  border-radius: var(--radius-mini-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  display: flex;
+}
+
+.mini-card__trigger {
+  appearance: none;
+  border: none;
+  background: transparent;
+  width: 100%;
+  flex: 1;
+  padding: 10px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: inherit;
+  transition: transform 0.15s ease;
+}
+
+.mini-card__trigger:active {
+  transform: scale(0.97);
+}
+
+.mini-card__trigger:focus-visible {
+  outline: 2px solid var(--accent-brand);
+  outline-offset: -2px;
+  border-radius: var(--radius-mini-card);
+}
+
+.mini-card__media {
+  position: relative;
+  width: 100%;
+  height: clamp(124px, 24dvh, 178px);
+  border-radius: 14px;
+  background-color: var(--bg-media-placeholder);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.mini-card__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mini-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.mini-card__category {
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  color: var(--accent-brand);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini-card__title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.5em;
+}
+
+.mini-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.mini-card__price {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.mini-card__plus {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--text-primary);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.catalog-empty {
+  width: calc(100% - 32px);
+  max-width: 360px;
+  margin: 12px auto;
+  padding: 28px 20px;
+  border-radius: var(--radius-card);
+  background-color: var(--bg-card);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.catalog-empty__text {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.catalog-empty__btn {
+  width: auto;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  background-color: var(--text-primary);
+  color: #ffffff;
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   9. CARRUSEL 3: OVERLAY DE CARTAS GRANDES (Estilo hoja inferior — boceto 2)
+   ========================================================================== */
+.product-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  height: 100dvh;
+  max-height: 100dvh;
+  width: 100%;
+  background-color: var(--bg-overlay-backdrop);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  overscroll-behavior: contain;
+
+  display: flex;
+  flex-direction: column;
+  padding-top: max(10px, env(safe-area-inset-top));
+  padding-bottom: calc(14px + env(safe-area-inset-bottom));
+
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.product-overlay.is-open {
+  opacity: 1;
+}
+
+.product-overlay__header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 16px 8px;
+  flex-shrink: 0;
+}
+
+.product-overlay__counter {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.9);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+}
+
+.product-overlay__stage {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.detail-carousel {
+  width: 100%;
+  height: 100%;
+}
+
+.detail-carousel > .swiper-wrapper {
+  height: 100%;
+  align-items: center;
+}
+
+.detail-carousel__slide {
+  height: 100%;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Carta grande con foto arriba + hoja blanca redondeada superpuesta */
+.detail-card {
+  width: 100%;
+  max-width: 400px;
+  height: 100%;
+  max-height: 680px;
+  background-color: var(--bg-card);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-floating);
+  display: flex;
+  flex-direction: column;
+
+  transform: translateY(14px) scale(0.985);
+  transition: transform 0.22s ease;
+}
+
+.product-overlay.is-open .detail-card {
+  transform: translateY(0) scale(1);
+}
+
+.detail-card__media {
+  position: relative;
+  width: 100%;
+  flex: 0 0 clamp(190px, 40%, 300px);
+  background-color: var(--bg-media-placeholder);
+}
+
+.detail-card__media .media-carousel {
+  width: 100%;
+  height: 100%;
+}
+
+.detail-card__media .swiper-pagination {
+  bottom: 28px;
+}
+
+.product-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.detail-card__sheet {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+  margin-top: -22px;
+  background-color: var(--bg-card);
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  padding: 10px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+
+  overflow-y: auto;
+  overscroll-behavior-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.detail-card__sheet::-webkit-scrollbar {
+  display: none;
+}
+
+.detail-card__handle {
+  width: 38px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-botanical);
+  opacity: 0.55;
+  margin: 0 auto 12px;
+  flex-shrink: 0;
+}
+
+.detail-card__category {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-brand);
+  margin-bottom: 4px;
+}
+
+.detail-card__title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.detail-card__description {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.detail-card__price {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--accent-botanical);
+  margin-bottom: 12px;
+}
+
+.variant-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.variant-btn {
+  appearance: none;
+  background-color: var(--bg-variant);
+  border: 1px solid var(--border-variant);
+  color: var(--text-variant);
+  border-radius: var(--radius-pill);
+  padding: 8px 13px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.15;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.variant-btn__price {
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.variant-btn:hover {
+  border-color: var(--accent-botanical);
+}
+
+.variant-btn:active {
+  transform: scale(0.96);
+}
+
+.variant-btn:focus-visible {
+  outline: 2px solid var(--accent-botanical);
+  outline-offset: 2px;
+}
+
+.variant-btn.is-active {
+  background-color: var(--bg-variant-active);
+  border-color: var(--border-variant-active);
+  color: var(--text-variant-active);
+}
+
+.detail-card__cta {
+  margin-top: auto;
+  border-radius: var(--radius-pill);
+}
+
+/* Pie del overlay con botón Cerrar cómodo para el pulgar */
+.product-overlay__footer {
+  flex-shrink: 0;
+  width: 100%;
+  padding: 12px 20px 0;
+  display: flex;
+  justify-content: center; /* Cambiar a flex-end para ubicarlo abajo a la derecha */
+}
+
+.product-overlay__close {
+  appearance: none;
+  border: none;
+  min-width: 148px;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: var(--radius-pill);
+  background-color: #ffffff;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: var(--shadow-floating);
+  transition: transform 0.15s ease;
+}
+
+.product-overlay__close:active {
+  transform: scale(0.96);
+}
+
+.product-overlay__close:focus-visible {
+  outline: 3px solid var(--accent-brand);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   10. RESPONSIVE & ACCESSIBILITY (Reduced Motion)
+   ========================================================================== */
+@media (min-width: 640px) {
+  .detail-card__media {
+    flex-basis: 320px;
+  }
+
+  .product-overlay__footer {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-container {
+    scroll-behavior: auto;
+  }
+
+  .scroll-indicator {
+    animation: none;
+  }
+
+  .btn,
+  .filter-chip,
+  .filter-reset,
+  .variant-btn,
+  .spotlight-card,
+  .mini-card__trigger,
+  .product-overlay,
+  .detail-card,
+  .product-overlay__close {
+    transition: none;
+  }
+
+  .btn:active,
+  .variant-btn:active,
+  .spotlight-card:active,
+  .mini-card__trigger:active,
+  .product-overlay__close:active {
+    transform: none;
+  }
+}

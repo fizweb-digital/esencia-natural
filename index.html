@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Esencia Natural | Catálogo a Pedido</title>
+
+  <!-- Tinte de barra superior en navegadores móviles (coincide con --bg-hero-top) -->
+  <meta name="theme-color" content="#f7ebe6">
+
+  <!-- Open Graph: vista previa al compartir el link por WhatsApp o redes -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Esencia Natural | Catálogo a Pedido">
+  <meta property="og:description" content="Selección exclusiva de cosmética y cuidado facial. Elegí tus favoritos y encargalos directo por WhatsApp.">
+  <meta property="og:url" content="https://fizweb-digital.github.io/esencia-natural/">
+  <!-- PENDIENTE (Etapa de despliegue): subir og-preview.jpg (1200x630 px, < 300 KB) en img/ -->
+  <meta property="og:image" content="https://fizweb-digital.github.io/esencia-natural/img/og-preview.jpg">
+
+  <!-- PENDIENTE (Etapa de despliegue): descomentar al subir img/favicon.svg -->
+  <!-- <link rel="icon" type="image/svg+xml" href="img/favicon.svg"> -->
+
+  <!-- Swiper v11 CSS (crossorigin preparado para fijar SRI en etapa de despliegue) -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    crossorigin="anonymous"
+  >
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Lienzo único: las secciones se montan dinámicamente en el orden definido por data.js -->
+  <!-- tabindex="0" habilita scroll por teclado en escritorio apenas carga la página -->
+  <main class="scroll-container" id="app" tabindex="0"></main>
+
+  <!-- Capa superior independiente para overlays (carrusel de cartas grandes) -->
+  <!-- Vive fuera de #app para poder marcar #app como inert sin bloquear el modal -->
+  <div id="overlay-root"></div>
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"
+    crossorigin="anonymous"
+  ></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
