@@ -440,6 +440,8 @@ export function createSpotlightCard(
    ========================================================================== */
 /**
  * Construye una mini carta compacta que abre el carrusel overlay al hacer clic.
+ * Muestra todas las etiquetas presentes en el producto o cualquiera de sus
+ * variantes habilitadas para coincidir con el filtrado.
  *
  * @param {object} product
  * @param {object} [config={}]
@@ -454,6 +456,7 @@ export function createMiniProductCard(product = {}, config = {}, options = {}) {
 
   const { initialVariant } = getInitialVariant(product);
   const state = resolveProductState(product, initialVariant, config);
+  const aggregatedTags = resolveAggregatedTags(product, config);
   const formattedPrice = formatPrice(state.price, locale, currency);
   const firstImage = normalizeImages(state.images)[0];
 
@@ -475,7 +478,7 @@ export function createMiniProductCard(product = {}, config = {}, options = {}) {
     }
   });
 
-  // Mini imagen + máximo 2 etiquetas compactas arriba a la izquierda
+  // Mini imagen + todas las etiquetas agregadas arriba a la izquierda
   const mediaEl = document.createElement("div");
   mediaEl.className = "mini-card__media";
 
@@ -489,9 +492,9 @@ export function createMiniProductCard(product = {}, config = {}, options = {}) {
     mediaEl.appendChild(imgEl);
   }
 
-  const badgesEl = createBadgesContainer(state.tags, config, {
+  const badgesEl = createBadgesContainer(aggregatedTags, config, {
     compact: true,
-    max: 2
+    max: Infinity
   });
   mediaEl.appendChild(badgesEl);
   triggerEl.appendChild(mediaEl);
@@ -538,7 +541,7 @@ export function createMiniProductCard(product = {}, config = {}, options = {}) {
    ========================================================================== */
 /**
  * Construye una carta grande de detalle con galería interna, variantes con precio
- * opcional, descripción, etiquetas y botón de WhatsApp.
+ * opcional, descripción, etiquetas de la variante activa y botón de WhatsApp.
  *
  * @param {object} product
  * @param {object} [config={}]

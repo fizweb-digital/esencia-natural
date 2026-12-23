@@ -9,9 +9,9 @@ import {
  * CATALOG CAROUSEL SECTION (Carrusel 2) — White-Label Template (Fizweb)
  * ============================================================================
  * Combina filtros por categoría + filtros por etiqueta de estado (AND)
- * y renderiza las mini cartas en Swiper con slidesPerView: "auto".
- * El ancho se define en un solo lugar (css/styles.css), así las cartas miden
- * lo mismo con 1 o con 20 resultados y se mantienen los puntitos inferiores.
+ * y renderiza las mini cartas en Swiper con slidesPerView: "auto" y puntitos
+ * dinámicos (dynamicBullets). El ancho se define en un solo lugar (styles.css),
+ * así las cartas miden lo mismo con 1 o con 20 resultados.
  */
 
 export function createCatalogCarouselSection(section = {}, config = {}, context = {}) {
@@ -84,7 +84,7 @@ export function createCatalogCarouselSection(section = {}, config = {}, context 
   headerEl.appendChild(textWrapEl);
   sectionEl.appendChild(headerEl);
 
-  // 2. Filtros combinables + fila inferior (contador a la izquierda de "Limpiar filtros")
+  // 2. Filtros combinables + fila inferior centrada (contador + "Limpiar filtros")
   const filtersEl = document.createElement("div");
   filtersEl.className = "catalog-filters";
 
@@ -266,8 +266,7 @@ export function createCatalogCarouselSection(section = {}, config = {}, context 
         slidesOffsetBefore: 16,
         slidesOffsetAfter: 16,
         pagination: {
-          dynamicBullets: true,
-          dynamicMainBullets: 2
+          dynamicBullets: true
         }
       }
     });

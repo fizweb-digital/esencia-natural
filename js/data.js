@@ -256,11 +256,11 @@ export const PAGE_SECTIONS = [
         {
           productId: "prod-serum-vitamina-c",
           theme: "botanical", // "botanical" | "sage" | "terracotta" | "sand" | "light"
-          // bgColor: "#7a5935", // Opcional: color CSS hex/rgb validado para sobrescribir theme
+          //bgColor: "#ffffff", // Opcional: color CSS hex/rgb validado para sobrescribir theme
           headline: "Sérum Vitamina C Luminosidad",
           description:
             "Antioxidante diario en presentaciones de 30 ml, 150 ml y edición 300 ml.",
-          pillLabel: "TOP VENTAS | Explorar",
+          pillLabel: "VER MAS",
           ctaMode: "overlay" // "overlay" (abre Carrusel 3) | "whatsapp" (link directo)
         },
         {
@@ -269,7 +269,7 @@ export const PAGE_SECTIONS = [
           headline: "Crema Nutritiva de Karité",
           description:
             "Nutrición prolongada para piel seca o sensible en 50 g, 150 g y 300 g.",
-          pillLabel: "OFERTA | Explorar",
+          pillLabel: "VER MAS",
           ctaMode: "overlay"
         },
         {
@@ -278,7 +278,7 @@ export const PAGE_SECTIONS = [
           headline: "Aceite de Rosa Mosqueta",
           description:
             "Prensado en frío para potenciar tu rutina nocturna de reparación.",
-          pillLabel: "DESTACADO | Explorar",
+          pillLabel: "VER MAS",
           ctaMode: "overlay"
         }
       ]
