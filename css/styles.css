@@ -372,6 +372,31 @@ h1,
   display: none;
 }
 
+/* Paginación dinámica (Carrusel 2): evita wrap, anula el centrado por transform
+   de Swiper y usa border como relleno para no dejar puntos asomando en el padding */
+.external-pagination.swiper-pagination-bullets.swiper-pagination-horizontal.swiper-pagination-bullets-dynamic:not(.swiper-pagination-lock) {
+  box-sizing: content-box;
+  position: static;
+  left: auto;
+  transform: none;
+  display: block;
+  flex-wrap: nowrap;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 0;
+  line-height: 0;
+  text-align: center;
+  max-width: calc(100% - 56px);
+  padding: 1px 0;
+  border-style: solid;
+  border-color: var(--bg-pagination-pill);
+  border-width: 6px 12px;
+}
+
+.external-pagination.swiper-pagination-bullets-dynamic .swiper-pagination-bullet {
+  vertical-align: middle;
+}
+
 .carousel-shell {
   width: 100%;
   max-width: 960px;
@@ -387,7 +412,7 @@ h1,
 .spotlight-carousel {
   width: 100%;
   padding-top: 4px;
-  padding-bottom: 14px;
+  padding-bottom: 24px;
 }
 
 .spotlight-card {
@@ -705,7 +730,7 @@ h1,
 .mini-carousel {
   width: 100%;
   padding-top: 4px;
-  padding-bottom: 28px;
+  padding-bottom: 24px;
 }
 
 .mini-carousel .swiper-slide {
@@ -814,7 +839,7 @@ h1,
 
 .mini-card__price {
   font-size: 0.98rem;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--text-primary);
   white-space: nowrap;
 }
@@ -1178,5 +1203,8 @@ h1,
   .mini-card__trigger:active,
   .product-overlay__close:active {
     transform: none;
+  }
+  .external-pagination.swiper-pagination-bullets.swiper-pagination-horizontal.swiper-pagination-bullets-dynamic .swiper-pagination-bullet {
+    transition: none;
   }
 }

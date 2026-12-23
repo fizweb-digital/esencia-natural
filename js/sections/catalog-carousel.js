@@ -264,7 +264,11 @@ export function createCatalogCarouselSection(section = {}, config = {}, context 
         slidesPerView: "auto",
         spaceBetween: 12,
         slidesOffsetBefore: 16,
-        slidesOffsetAfter: 16
+        slidesOffsetAfter: 16,
+        pagination: {
+          dynamicBullets: true,
+          dynamicMainBullets: 2
+        }
       }
     });
 
